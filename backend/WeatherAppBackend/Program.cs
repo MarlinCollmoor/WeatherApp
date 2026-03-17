@@ -1,15 +1,20 @@
 using Microsoft.EntityFrameworkCore;
 using WeatherAppBackend.Data;
-using Microsoft.Extensions.DependencyInjection;
+using WeatherAppBackend.Data.Cities.Create;
+using WeatherAppBackend.Services.Cities.Create;
+using WeatherAppBackend.Services.Cities.GetCoordinatesByCityName;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
-
 builder.Services.AddOpenApi();
-
+builder.Services.AddHttpClient();
 builder.Services.AddDbContext<AppDbContext>(opts =>
     opts.UseInMemoryDatabase("WeatherDb"));
+
+builder.Services.AddTransient<IGetCityCoordinatesByCityNameService, GetCityCoordinatesByCityNameService>();
+builder.Services.AddTransient<ICityCreateService, CityCreateService>();
+builder.Services.AddTransient<ICityCreateRepository, CityCreateRepository>();
 
 var app = builder.Build();
 

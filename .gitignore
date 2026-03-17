@@ -2,4 +2,5 @@
 /backend/.idea/
 /backend/.vs/
 /backend/WeatherAppBackend/obj/
+/backend/WeatherAppBackend/bin/
 /backend/WeatherAppBackend/WeatherAppBackend.csproj.user

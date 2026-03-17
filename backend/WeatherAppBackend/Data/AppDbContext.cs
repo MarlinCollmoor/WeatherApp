@@ -13,7 +13,6 @@ namespace WeatherAppBackend.Data
             modelBuilder.Entity<City>(city =>
             {
                 city.HasKey(x => x.Id);
-                city.Property(x => x.Id).ValueGeneratedOnAdd();
                 city.Property(x => x.Name).IsRequired();
 
                 city.HasMany(c => c.WeatherEntries)
