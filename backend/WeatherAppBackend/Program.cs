@@ -1,10 +1,14 @@
 using Microsoft.EntityFrameworkCore;
 using WeatherAppBackend.Data;
 using WeatherAppBackend.Data.Cities.Create;
+using WeatherAppBackend.Data.Cities.Delete;
 using WeatherAppBackend.Data.Cities.GetSelected;
+using WeatherAppBackend.Data.Cities.Select;
 using WeatherAppBackend.Data.WeatherEntries.Create;
 using WeatherAppBackend.Services.Cities.Create;
+using WeatherAppBackend.Services.Cities.Delete;
 using WeatherAppBackend.Services.Cities.GetCoordinatesByCityName;
+using WeatherAppBackend.Services.Cities.Select;
 using WeatherAppBackend.Services.WeatherEntries.GetFromApiByCityCoordinates;
 using WeatherAppBackend.Services.WeatherEntries.GetFromSelectedCity;
 
@@ -23,6 +27,10 @@ builder.Services.AddTransient<ICityGetSelectedRepository, CityGetSelectedReposit
 builder.Services.AddTransient<IWeatherEntryGetFromSelectedCityService, WeatherEntryGetFromSelectedCityService>();
 builder.Services.AddTransient<IWeatherEntryGetFromApiByCityCoordinatesService, WeatherEntryGetFromApiByCityCoordinatesService>();
 builder.Services.AddTransient<IWeatherEntryCreateRepository, WeatherEntryCreateRepository>();
+builder.Services.AddTransient<ICitySelectService, CitySelectService>();
+builder.Services.AddTransient<ICitySelectRepository, CitySelectRepository>();
+builder.Services.AddTransient<ICityDeleteService, CityDeleteService>();
+builder.Services.AddTransient<ICityDeleteRepository, CityDeleteRepository>();
 
 var app = builder.Build();
 

@@ -12,7 +12,7 @@ public class WeatherEntryGetFromApiByCityCoordinatesService(HttpClient httpClien
         using var response = await httpClient.GetAsync(url);
         if (!response.IsSuccessStatusCode) return null;
         
-        OpenMeteoWeatherDtoWrapper? openMeteoCityDtoWrapper = 
+        var openMeteoCityDtoWrapper = 
                 JsonSerializer.Deserialize<OpenMeteoWeatherDtoWrapper>(response.Content.ReadAsStringAsync().Result);
         if (openMeteoCityDtoWrapper?.CurrentWeather == null)
         {
