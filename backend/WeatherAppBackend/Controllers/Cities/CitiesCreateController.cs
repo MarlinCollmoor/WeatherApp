@@ -2,18 +2,16 @@ using Microsoft.AspNetCore.Mvc;
 using WeatherAppBackend.Models;
 using WeatherAppBackend.Services.Cities.Create;
 
-namespace WeatherAppBackend.Controllers
+namespace WeatherAppBackend.Controllers.Cities
 {
     [ApiController]
     [Route("api/cities")]
     public class CitiesCreateController(ICityCreateService cityCreateService) : ControllerBase
     {
-        public class CreateCityDto { public string Name { get; set; } = null!; }
-
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> Create([FromBody] CreateCityDto dto)
+        public async Task<IActionResult> Create([FromBody] City dto)
         {
             if (string.IsNullOrWhiteSpace(dto.Name)) return BadRequest("Name is required.");
 

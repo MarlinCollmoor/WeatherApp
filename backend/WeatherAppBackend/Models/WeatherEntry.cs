@@ -1,8 +1,8 @@
 namespace WeatherAppBackend.Models
 {
-    public class WeatherData
+    public class WeatherEntry
     {
-        public Guid Id { get; set; } = Guid.NewGuid();
+        public Guid Id { get; set; }
         public Guid CityId { get; set; }
         public City? City { get; set; }
         public double? TemperatureInCelsius { get; set; }

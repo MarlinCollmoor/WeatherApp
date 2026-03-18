@@ -7,6 +7,6 @@ namespace WeatherAppBackend.Models
         public double Latitude { get; set; }
         public double Longitude { get; set; }
         public bool IsSelected { get; set; }
-        public List<WeatherData> WeatherEntries { get; set; } = new();
+        public WeatherEntry WeatherEntry{ get; set; } = new();
     }
 }

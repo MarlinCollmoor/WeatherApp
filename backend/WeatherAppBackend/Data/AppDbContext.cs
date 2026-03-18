@@ -6,7 +6,7 @@ namespace WeatherAppBackend.Data
     public class AppDbContext(DbContextOptions<AppDbContext> opts) : DbContext(opts)
     {
         public DbSet<City> Cities => Set<City>();
-        public DbSet<WeatherData> WeatherEntries => Set<WeatherData>();
+        public DbSet<WeatherEntry> WeatherEntries => Set<WeatherEntry>();
         
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -15,16 +15,15 @@ namespace WeatherAppBackend.Data
                 city.HasKey(x => x.Id);
                 city.Property(x => x.Name).IsRequired();
 
-                city.HasMany(c => c.WeatherEntries)
+                city.HasOne(c => c.WeatherEntry)
                     .WithOne(w => w.City)
-                    .HasForeignKey(w => w.CityId)
+                    .HasForeignKey<WeatherEntry>(e => e.CityId)
                     .OnDelete(DeleteBehavior.Cascade);
             });
             
-            modelBuilder.Entity<WeatherData>(weatherData =>
+            modelBuilder.Entity<WeatherEntry>(weatherEntries =>
             {
-                weatherData.HasKey(x => x.Id);
-                weatherData.Property(x => x.Id).ValueGeneratedOnAdd();
+                weatherEntries.HasKey(x => x.Id);
             });
         }
     }
