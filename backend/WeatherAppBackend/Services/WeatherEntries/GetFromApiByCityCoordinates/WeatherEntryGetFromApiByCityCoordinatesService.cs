@@ -8,10 +8,10 @@ public class WeatherEntryGetFromApiByCityCoordinatesService(HttpClient httpClien
 {
     public async Task<WeatherEntry?> GetFromApiByCityCoordinates(double latitude, double longitude)
     {
-        var url = $"https://geocoding-api.open-meteo.com/v1/search?latitude={latitude}&longitude={longitude}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation_probability";
+        var url = $"https://api.open-meteo.com/v1/forecast?latitude={latitude.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)}&longitude={longitude.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation_probability";
         using var response = await httpClient.GetAsync(url);
         if (!response.IsSuccessStatusCode) return null;
-
+        
         OpenMeteoWeatherDtoWrapper? openMeteoCityDtoWrapper = 
                 JsonSerializer.Deserialize<OpenMeteoWeatherDtoWrapper>(response.Content.ReadAsStringAsync().Result);
         if (openMeteoCityDtoWrapper?.CurrentWeather == null)

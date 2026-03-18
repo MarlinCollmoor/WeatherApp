@@ -1,27 +1,27 @@
 using Microsoft.EntityFrameworkCore;
-using WeatherAppBackend.Models;
+using WeatherAppBackend.Data.Models;
 
 namespace WeatherAppBackend.Data
 {
     public class AppDbContext(DbContextOptions<AppDbContext> opts) : DbContext(opts)
     {
-        public DbSet<City> Cities => Set<City>();
-        public DbSet<WeatherEntry> WeatherEntries => Set<WeatherEntry>();
+        public DbSet<DbCity> Cities => Set<DbCity>();
+        public DbSet<DbWeatherEntry> WeatherEntries => Set<DbWeatherEntry>();
         
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            modelBuilder.Entity<City>(city =>
+            modelBuilder.Entity<DbCity>(city =>
             {
                 city.HasKey(x => x.Id);
                 city.Property(x => x.Name).IsRequired();
 
                 city.HasOne(c => c.WeatherEntry)
                     .WithOne(w => w.City)
-                    .HasForeignKey<WeatherEntry>(e => e.CityId)
+                    .HasForeignKey<DbWeatherEntry>(e => e.CityId)
                     .OnDelete(DeleteBehavior.Cascade);
             });
             
-            modelBuilder.Entity<WeatherEntry>(weatherEntries =>
+            modelBuilder.Entity<DbWeatherEntry>(weatherEntries =>
             {
                 weatherEntries.HasKey(x => x.Id);
             });

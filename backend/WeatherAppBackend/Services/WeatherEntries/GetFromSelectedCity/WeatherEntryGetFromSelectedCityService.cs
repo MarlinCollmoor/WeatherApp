@@ -17,8 +17,8 @@ public class WeatherEntryGetFromSelectedCityService(ICityGetSelectedRepository c
             return null;
         }
 
-        var isLastRetrievedWeatherOlderThan15Minutes = selectedCity.WeatherEntry.RetrievedAtUtc < DateTime.UtcNow - TimeSpan.FromMinutes(15);
-        if (!isLastRetrievedWeatherOlderThan15Minutes)
+        var isLastRetrievedWeatherYoungerThan15Minutes = selectedCity.WeatherEntry?.RetrievedAtUtc > DateTime.UtcNow - TimeSpan.FromMinutes(15);
+        if (isLastRetrievedWeatherYoungerThan15Minutes)
         {
             return selectedCity.WeatherEntry;
         }

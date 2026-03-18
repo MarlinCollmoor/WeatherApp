@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using WeatherAppBackend.Data.Mappers;
 using WeatherAppBackend.Models;
 
 namespace WeatherAppBackend.Data.Cities.Create;
@@ -9,8 +10,9 @@ public class CityCreateRepository(AppDbContext appDbContext): ICityCreateReposit
     {
         city.Id = Guid.NewGuid();
         city.IsSelected = true;
-        appDbContext.Cities.Add(city);
+        appDbContext.Cities.Add(city.ToDbModel());
         await appDbContext.SaveChangesAsync();
-        return await appDbContext.Cities.FirstOrDefaultAsync(dbCity => dbCity.Id == city.Id);
+        var dbCity = await appDbContext.Cities.FirstOrDefaultAsync(dbCity => dbCity.Id == city.Id);
+        return dbCity?.ToDomainModel();
     }
 }
