@@ -1,4 +1,4 @@
-package com.example.weatherapp.data.model
+package com.example.weatherapp.data.models
 
 data class WeatherEntry(
     val id: String,

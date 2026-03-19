@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using WeatherAppBackend.Models;
 using WeatherAppBackend.Services.Cities.Create;
 
-namespace WeatherAppBackend.Controllers.Cities
+namespace WeatherAppBackend.Controllers.Cities.Create
 {
     [ApiController]
     [Route("api/cities")]

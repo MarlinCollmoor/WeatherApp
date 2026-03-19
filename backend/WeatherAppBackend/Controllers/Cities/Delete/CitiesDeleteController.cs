@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using WeatherAppBackend.Services.Cities.Delete;
 
-namespace WeatherAppBackend.Controllers.Cities;
+namespace WeatherAppBackend.Controllers.Cities.Delete;
 
 [ApiController]
 [Route("api/cities")]
