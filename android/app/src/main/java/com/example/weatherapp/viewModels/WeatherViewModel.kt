@@ -6,6 +6,8 @@ import com.example.weatherapp.models.City
 import com.example.weatherapp.data.CityCreateRepository
 import com.example.weatherapp.data.CityGetAllRepository
 import com.example.weatherapp.data.CitySelectRepository
+import com.example.weatherapp.data.WeatherEntryGetCurrentRepository
+import com.example.weatherapp.data.models.WeatherEntry
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -13,17 +15,23 @@ import kotlin.onFailure
 
 data class WeatherUiState(
     val cities: List<City> = emptyList(),
+    val currentWeather: WeatherEntry? = null,
     val selectedCity: City? = null,
     val isLoading: Boolean = false,
     val error: String? = null
 )
 
-class WeatherViewModel(private val cityCreateRepository: CityCreateRepository, private val cityGetAllRepository: CityGetAllRepository, private val citySelectRepository: CitySelectRepository) : ViewModel() {
+class WeatherViewModel(private val cityCreateRepository: CityCreateRepository,
+                       private val cityGetAllRepository: CityGetAllRepository,
+                       private val citySelectRepository: CitySelectRepository,
+                       private val weatherEntryGetCurrentRepository: WeatherEntryGetCurrentRepository
+) : ViewModel() {
     private val _uiState = MutableStateFlow(WeatherUiState())
     val uiState: StateFlow<WeatherUiState> = _uiState
 
     init {
         getAllCities()
+        getCurrentWeather()
     }
 
     fun addCity(name: String) {
@@ -52,7 +60,9 @@ class WeatherViewModel(private val cityCreateRepository: CityCreateRepository, p
             _uiState.value = _uiState.value.copy(isLoading = true, error = null)
             val result = cityGetAllRepository.getAllCities()
             result.onSuccess { cities ->
+                val selectedCity = cities.find { it.isSelected }
                 _uiState.value = _uiState.value.copy(
+                    selectedCity = selectedCity,
                     cities = cities,
                     isLoading = false,
                     error = null
@@ -77,11 +87,32 @@ class WeatherViewModel(private val cityCreateRepository: CityCreateRepository, p
                     selectedCity = selectedCity,
                     isLoading = false
                 )
+                getCurrentWeather()
             }
             result.onFailure { exception ->
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
                     error = "Fehler beim Auswählen der Stadt: ${exception.message}"
+                )
+            }
+        }
+    }
+
+    fun getCurrentWeather() {
+        viewModelScope.launch {
+            _uiState.value = _uiState.value.copy(isLoading = true, error = null)
+            val result = weatherEntryGetCurrentRepository.getCurrentWeather()
+            result.onSuccess { weatherEntry ->
+                _uiState.value = _uiState.value.copy(
+                    currentWeather = weatherEntry,
+                    isLoading = false,
+                    error = null
+                )
+            }
+            result.onFailure { exception ->
+                _uiState.value = _uiState.value.copy(
+                    isLoading = false,
+                    error = "Fehler beim Laden des aktuellen Wetters. Fehler: ${exception.message}"
                 )
             }
         }
