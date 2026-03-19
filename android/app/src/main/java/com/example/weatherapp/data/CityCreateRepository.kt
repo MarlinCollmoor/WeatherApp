@@ -1,6 +1,6 @@
 ﻿package com.example.weatherapp.data
 
-import com.example.weatherapp.data.models.City
+import com.example.weatherapp.models.City
 import com.example.weatherapp.services.CityCreateApiService
 
 class CityCreateRepository(private val apiService: CityCreateApiService) {

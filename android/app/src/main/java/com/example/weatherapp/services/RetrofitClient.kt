@@ -29,4 +29,12 @@ object RetrofitClient {
             .build()
             .create(CityGetAllApiService::class.java)
     }
+    val citySelectApiService: CitySelectApiService by lazy {
+        Retrofit.Builder()
+            .baseUrl(BASE_URL)
+            .client(httpClient)
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
+            .create(CitySelectApiService::class.java)
+    }
 }

@@ -11,6 +11,7 @@ import androidx.lifecycle.ViewModelProvider
 import com.example.weatherapp.services.RetrofitClient
 import com.example.weatherapp.data.CityCreateRepository
 import com.example.weatherapp.data.CityGetAllRepository
+import com.example.weatherapp.data.CitySelectRepository
 import com.example.weatherapp.ui.screen.AddCityDialog
 import com.example.weatherapp.ui.screen.WeatherScreen
 import com.example.weatherapp.viewModels.WeatherViewModel
@@ -23,9 +24,10 @@ class MainActivity : ComponentActivity() {
 
         val cityCreateRepository = CityCreateRepository(RetrofitClient.cityCreateApiService)
         val cityGetAllRepository = CityGetAllRepository(RetrofitClient.cityGetAllApiService)
+        val citySelectRepository = CitySelectRepository(RetrofitClient.citySelectApiService)
         val viewModel = ViewModelProvider(
             this,
-            WeatherViewModelFactory(cityCreateRepository, cityGetAllRepository)
+            WeatherViewModelFactory(cityCreateRepository, cityGetAllRepository, citySelectRepository)
         )[WeatherViewModel::class.java]
 
         setContent {

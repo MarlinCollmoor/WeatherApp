@@ -1,5 +1,6 @@
-package com.example.weatherapp.data.models
+package com.example.weatherapp.models
 
+import com.example.weatherapp.data.models.WeatherEntry
 import java.util.UUID
 
 data class City(

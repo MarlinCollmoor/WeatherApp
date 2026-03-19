@@ -1,21 +1,24 @@
 package com.example.weatherapp.ui.screen
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.example.weatherapp.data.models.City
+import com.example.weatherapp.models.City
 import com.example.weatherapp.viewModels.WeatherViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -65,6 +68,15 @@ fun WeatherScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
 
+            if (uiState.cities.isNotEmpty()) {
+                CityDropdown(
+                    cities = uiState.cities,
+                    selectedCity = uiState.selectedCity,
+                    onCitySelected = { viewModel.selectCity(it) }
+                )
+                Spacer(modifier = Modifier.height(16.dp))
+            }
+
             Button(
                 onClick = onAddCityClick,
                 modifier = Modifier.fillMaxWidth(),
@@ -79,6 +91,51 @@ fun WeatherScreen(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text("Stadt hinzufügen")
+            }
+        }
+    }
+}
+
+@Composable
+private fun CityDropdown(
+    cities: List<City>,
+    selectedCity: City?,
+    onCitySelected: (City) -> Unit
+) {
+    val expanded = remember { androidx.compose.runtime.mutableStateOf(false) }
+
+    Box {
+        OutlinedButton(
+            onClick = { expanded.value = !expanded.value },
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.medium
+        ) {
+            Text(
+                text = selectedCity?.name ?: "Stadt auswählen",
+                modifier = Modifier.weight(1f),
+                textAlign = androidx.compose.ui.text.style.TextAlign.Start
+            )
+            Icon(
+                imageVector = if (expanded.value) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+                contentDescription = "Dropdown"
+            )
+        }
+
+        if (expanded.value) {
+            DropdownMenu(
+                expanded = expanded.value,
+                onDismissRequest = { expanded.value = false },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                cities.forEach { city ->
+                    DropdownMenuItem(
+                        text = { Text(city.name) },
+                        onClick = {
+                            onCitySelected(city)
+                            expanded.value = false
+                        }
+                    )
+                }
             }
         }
     }
