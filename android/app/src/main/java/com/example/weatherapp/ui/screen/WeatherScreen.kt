@@ -6,6 +6,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -14,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.weatherapp.data.models.City
 import com.example.weatherapp.viewModels.WeatherViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -45,6 +47,22 @@ fun WeatherScreen(
                 Spacer(modifier = Modifier.height(16.dp))
             }
 
+            if (uiState.cities.isNotEmpty()) {
+                Text(
+                    text = "Meine Städte",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+
+                uiState.cities.forEach { city ->
+                    CityManagementItem(
+                        city = city
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                }
+            }
+
             Spacer(modifier = Modifier.height(16.dp))
 
             Button(
@@ -61,6 +79,40 @@ fun WeatherScreen(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text("Stadt hinzufügen")
+            }
+        }
+    }
+}
+
+@Composable
+private fun CityManagementItem(
+    city: City
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surface
+        ),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = city.name,
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = FontWeight.SemiBold
+                )
+                Text(
+                    text = "${city.latitude}, ${city.longitude}",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
         }
     }

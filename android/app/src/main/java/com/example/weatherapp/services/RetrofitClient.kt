@@ -1,4 +1,4 @@
-package services
+package com.example.weatherapp.services
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
@@ -13,12 +13,20 @@ object RetrofitClient {
         .writeTimeout(5, TimeUnit.SECONDS)
         .build()
 
-    val cityApiService: CityCreateApiService by lazy {
+    val cityCreateApiService: CityCreateApiService by lazy {
         Retrofit.Builder()
             .baseUrl(BASE_URL)
             .client(httpClient)
             .addConverterFactory(GsonConverterFactory.create())
             .build()
             .create(CityCreateApiService::class.java)
+    }
+    val cityGetAllApiService: CityGetAllApiService by lazy {
+        Retrofit.Builder()
+            .baseUrl(BASE_URL)
+            .client(httpClient)
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
+            .create(CityGetAllApiService::class.java)
     }
 }

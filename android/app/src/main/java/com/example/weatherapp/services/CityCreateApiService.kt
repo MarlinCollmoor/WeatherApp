@@ -1,4 +1,4 @@
-package services
+package com.example.weatherapp.services
 
 import com.example.weatherapp.data.models.City
 import retrofit2.Response

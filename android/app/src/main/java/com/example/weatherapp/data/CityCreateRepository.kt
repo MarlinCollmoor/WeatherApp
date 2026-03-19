@@ -1,7 +1,7 @@
 ﻿package com.example.weatherapp.data
 
 import com.example.weatherapp.data.models.City
-import services.CityCreateApiService
+import com.example.weatherapp.services.CityCreateApiService
 
 class CityCreateRepository(private val apiService: CityCreateApiService) {
     suspend fun createCity(city: City): Result<City> = try {

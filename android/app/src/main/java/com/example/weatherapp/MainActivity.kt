@@ -8,8 +8,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModelProvider
-import services.RetrofitClient
+import com.example.weatherapp.services.RetrofitClient
 import com.example.weatherapp.data.CityCreateRepository
+import com.example.weatherapp.data.CityGetAllRepository
 import com.example.weatherapp.ui.screen.AddCityDialog
 import com.example.weatherapp.ui.screen.WeatherScreen
 import com.example.weatherapp.viewModels.WeatherViewModel
@@ -20,10 +21,11 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val cityRepository = CityCreateRepository(RetrofitClient.cityApiService)
+        val cityCreateRepository = CityCreateRepository(RetrofitClient.cityCreateApiService)
+        val cityGetAllRepository = CityGetAllRepository(RetrofitClient.cityGetAllApiService)
         val viewModel = ViewModelProvider(
             this,
-            WeatherViewModelFactory(cityRepository)
+            WeatherViewModelFactory(cityCreateRepository, cityGetAllRepository)
         )[WeatherViewModel::class.java]
 
         setContent {
