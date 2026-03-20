@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using WeatherAppBackend.Controllers.Extensions;
 using WeatherAppBackend.Services.Cities.GetAll;
 
 namespace WeatherAppBackend.Controllers.Cities;
@@ -9,9 +10,10 @@ public class CitiesGetAllController(ICityGetAllService cityGetAllService) : Cont
 {
     [HttpGet]
     [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> GetAll()
     {
-        var cities = await cityGetAllService.GetAll();
-        return Ok(cities);
+        var result = await cityGetAllService.GetAll();
+        return result.ToHttpResponse();
     }
 }

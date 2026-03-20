@@ -45,6 +45,5 @@ if (app.Environment.IsDevelopment())
 
 app.UseRouting();
 app.MapControllers();
-app.UseHttpsRedirection();
 
 app.Run();

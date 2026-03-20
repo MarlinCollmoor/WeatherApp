@@ -1,8 +1,9 @@
 using WeatherAppBackend.Models;
+using WeatherAppBackend.Shared;
 
 namespace WeatherAppBackend.Services.Cities.GetAll;
 
 public interface ICityGetAllService
 {
-    Task<IEnumerable<City>> GetAll();
+    Task<Result<IEnumerable<City>>> GetAll();
 }
