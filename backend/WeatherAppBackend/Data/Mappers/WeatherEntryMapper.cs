@@ -1,4 +1,4 @@
-using WeatherAppBackend.Data.Models;
+using WeatherAppBackend.Data.DbModels;
 using WeatherAppBackend.Models;
 
 namespace WeatherAppBackend.Data.Mappers;

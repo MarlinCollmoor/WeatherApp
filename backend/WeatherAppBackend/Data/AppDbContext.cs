@@ -1,5 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-using WeatherAppBackend.Data.Models;
+using WeatherAppBackend.Data.DbModels;
 
 namespace WeatherAppBackend.Data
 {

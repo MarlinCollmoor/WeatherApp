@@ -1,4 +1,4 @@
-namespace WeatherAppBackend.Data.Models;
+namespace WeatherAppBackend.Data.DbModels;
 
 public class DbCity
 {
