@@ -1,8 +1,10 @@
-﻿namespace WeatherAppBackend.Services.Cities.GetCoordinatesByCityName;
+﻿using WeatherAppBackend.Shared;
+
+namespace WeatherAppBackend.Services.Cities.GetCoordinatesByCityName;
 
 public record CityCoordinates(double Latitude, double Longitude);
 
 public interface IGetCityCoordinatesByCityNameService
 {
-    Task<CityCoordinates?> GetCityCoordinatesByCityName(string cityName);
+    Task<Result<CityCoordinates>> GetCityCoordinatesByCityName(string cityName);
 }

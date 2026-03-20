@@ -1,6 +1,8 @@
+using WeatherAppBackend.Shared;
+
 namespace WeatherAppBackend.Data.Cities.Delete;
 
 public interface ICityDeleteRepository
 {
-    Task<bool> Delete(Guid id);
+    Task<Result<bool>> Delete(Guid id);
 }

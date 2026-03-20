@@ -1,8 +1,9 @@
 ﻿using WeatherAppBackend.Models;
+using WeatherAppBackend.Shared;
 
 namespace WeatherAppBackend.Services.Cities.Create;
 
 public interface ICityCreateService
 {
-    Task<City?> Create(City city);
+    Task<Result<City>> Create(City city);
 }

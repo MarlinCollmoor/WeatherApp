@@ -2,36 +2,50 @@
 using WeatherAppBackend.Data.WeatherEntries.Create;
 using WeatherAppBackend.Models;
 using WeatherAppBackend.Services.WeatherEntries.GetFromApiByCityCoordinates;
+using WeatherAppBackend.Shared;
 
 namespace WeatherAppBackend.Services.WeatherEntries.GetFromSelectedCity;
 
-public class WeatherEntryGetFromSelectedCityService(ICityGetSelectedRepository cityGetSelectedRepository, 
-                                                    IWeatherEntryGetFromApiByCityCoordinatesService weatherEntryGetFromApiByCityCoordinatesService,
-                                                    IWeatherEntryCreateRepository weatherEntryCreateRepository): IWeatherEntryGetFromSelectedCityService
+public class WeatherEntryGetFromSelectedCityService(
+    ICityGetSelectedRepository cityGetSelectedRepository,
+    IWeatherEntryGetFromApiByCityCoordinatesService weatherEntryGetFromApiByCityCoordinatesService,
+    IWeatherEntryCreateRepository weatherEntryCreateRepository) : IWeatherEntryGetFromSelectedCityService
 {
-    public async Task<WeatherEntry?> GetFromSelectedCity()
+    public async Task<Result<WeatherEntry>> GetFromSelectedCity()
     {
-        var selectedCity = await cityGetSelectedRepository.GetSelected();
-        if (selectedCity == null)
+        var selectedCityResult = await cityGetSelectedRepository.GetSelected();
+        if (selectedCityResult is not Success<City> successCity)
         {
-            return null;
+            return selectedCityResult switch
+            {
+                NotFound<City> notFound => new NotFound<WeatherEntry>(notFound.Message),
+                _ => new InternalError<WeatherEntry>("Failed to retrieve selected city")
+            };
         }
 
-        var isLastRetrievedWeatherYoungerThan15Minutes = selectedCity.WeatherEntry?.RetrievedAtUtc > DateTime.UtcNow - TimeSpan.FromMinutes(15);
-        if (isLastRetrievedWeatherYoungerThan15Minutes)
+        var selectedCity = successCity.Data;
+
+        var weatherEntryResult = await weatherEntryGetFromApiByCityCoordinatesService
+            .GetFromApiByCityCoordinates(selectedCity.Latitude, selectedCity.Longitude);
+
+        if (weatherEntryResult is not Success<WeatherEntry> successWeatherEntry)
         {
-            return selectedCity.WeatherEntry;
+            return weatherEntryResult switch
+            {
+                ExternalServiceError<WeatherEntry> externalError => new ExternalServiceError<WeatherEntry>(externalError.Message),
+                _ => new InternalError<WeatherEntry>("Failed to retrieve weather data")
+            };
         }
 
-        var weatherEntry = await weatherEntryGetFromApiByCityCoordinatesService.GetFromApiByCityCoordinates(selectedCity.Latitude, selectedCity.Longitude);
-
-        if (weatherEntry == null)
-        {
-            return null;
-        }
-        
+        var weatherEntry = successWeatherEntry.Data;
         weatherEntry.CityId = selectedCity.Id;
-        
-        return await weatherEntryCreateRepository.Create(weatherEntry);
+
+        var createResult = await weatherEntryCreateRepository.Create(weatherEntry);
+        return createResult switch
+        {
+            Success<WeatherEntry> success => success,
+            InternalError<WeatherEntry> internalError => new InternalError<WeatherEntry>(internalError.Message),
+            _ => new InternalError<WeatherEntry>("Failed to create weather entry")
+        };
     }
 }

@@ -1,8 +1,9 @@
 using WeatherAppBackend.Models;
+using WeatherAppBackend.Shared;
 
 namespace WeatherAppBackend.Services.Cities.Select;
 
 public interface ICitySelectService
 {
-    Task<City?> Select(Guid id);
+    Task<Result<City>> Select(Guid id);
 }

@@ -1,8 +1,9 @@
 ﻿using WeatherAppBackend.Models;
+using WeatherAppBackend.Shared;
 
 namespace WeatherAppBackend.Services.WeatherEntries.GetFromSelectedCity;
 
 public interface IWeatherEntryGetFromSelectedCityService
 {
-    Task<WeatherEntry?> GetFromSelectedCity();
+    Task<Result<WeatherEntry>> GetFromSelectedCity();
 }

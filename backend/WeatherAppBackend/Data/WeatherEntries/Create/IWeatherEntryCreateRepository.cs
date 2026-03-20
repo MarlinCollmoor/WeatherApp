@@ -1,8 +1,9 @@
 ﻿using WeatherAppBackend.Models;
+using WeatherAppBackend.Shared;
 
 namespace WeatherAppBackend.Data.WeatherEntries.Create;
 
 public interface IWeatherEntryCreateRepository
 {
-    Task<WeatherEntry?> Create(WeatherEntry weatherEntry);
+    Task<Result<WeatherEntry>> Create(WeatherEntry weatherEntry);
 }

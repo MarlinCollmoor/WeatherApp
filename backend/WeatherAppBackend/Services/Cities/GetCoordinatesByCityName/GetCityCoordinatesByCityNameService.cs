@@ -1,23 +1,37 @@
 ﻿using System.Text.Json;
 using WeatherAppBackend.Services.DTOs;
+using WeatherAppBackend.Shared;
 
 namespace WeatherAppBackend.Services.Cities.GetCoordinatesByCityName;
 
-
-public class GetCityCoordinatesByCityNameService(HttpClient httpClient): IGetCityCoordinatesByCityNameService
+public class GetCityCoordinatesByCityNameService(HttpClient httpClient) : IGetCityCoordinatesByCityNameService
 {
-    public async Task<CityCoordinates?> GetCityCoordinatesByCityName(string cityName)
+    public async Task<Result<CityCoordinates>> GetCityCoordinatesByCityName(string cityName)
     {
-        var url = $"https://geocoding-api.open-meteo.com/v1/search?name={Uri.EscapeDataString(cityName)}&count=1";
-        using var response = await httpClient.GetAsync(url);
-        if (!response.IsSuccessStatusCode) return null;
-
-        OpenMeteoCityDtoWrapper? openMeteoCityDtoWrapper = 
-                JsonSerializer.Deserialize<OpenMeteoCityDtoWrapper>(response.Content.ReadAsStringAsync().Result);
-        if (openMeteoCityDtoWrapper?.Results == null || openMeteoCityDtoWrapper.Results.Count == 0)
+        try
         {
-            return null;
+            var url = $"https://geocoding-api.open-meteo.com/v1/search?name={Uri.EscapeDataString(cityName)}&count=1";
+            using var response = await httpClient.GetAsync(url);
+            
+            if (!response.IsSuccessStatusCode)
+            {
+                return new ExternalServiceError<CityCoordinates>($"Geocoding API returned status code {response.StatusCode}");
+            }
+
+            var openMeteoCityDtoWrapper = JsonSerializer.Deserialize<OpenMeteoCityDtoWrapper>(
+                await response.Content.ReadAsStringAsync());
+            
+            if (openMeteoCityDtoWrapper?.Results == null || openMeteoCityDtoWrapper.Results.Count == 0)
+            {
+                return new NotFound<CityCoordinates>($"No coordinates found for city: {cityName}");
+            }
+
+            var result = openMeteoCityDtoWrapper.Results.First();
+            return new Success<CityCoordinates>(new CityCoordinates(Latitude: result.Latitude, Longitude: result.Longitude));
         }
-        return new CityCoordinates(Latitude: openMeteoCityDtoWrapper.Results.First().Latitude, Longitude: openMeteoCityDtoWrapper.Results.First().Longitude);
+        catch (Exception ex)
+        {
+            return new ExternalServiceError<CityCoordinates>($"Failed to retrieve coordinates: {ex.Message}");
+        }
     }
 }

@@ -1,8 +1,9 @@
 ﻿using WeatherAppBackend.Models;
+using WeatherAppBackend.Shared;
 
 namespace WeatherAppBackend.Data.Cities.GetSelected;
 
 public interface ICityGetSelectedRepository
 {
-    Task<City?> GetSelected();
+    Task<Result<City>> GetSelected();
 }
