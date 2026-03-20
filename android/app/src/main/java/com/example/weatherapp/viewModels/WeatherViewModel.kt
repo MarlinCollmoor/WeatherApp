@@ -45,6 +45,7 @@ class WeatherViewModel(private val cityCreateRepository: CityCreateRepository,
                     isLoading = false,
                     error = null
                 )
+                selectCity(createdCity)
             }
             result.onFailure { exception ->
                 _uiState.value = _uiState.value.copy(
