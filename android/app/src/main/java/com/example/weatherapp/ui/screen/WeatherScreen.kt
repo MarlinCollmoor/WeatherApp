@@ -1,12 +1,12 @@
 package com.example.weatherapp.ui.screen
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Refresh
@@ -19,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.room.Delete
 import com.example.weatherapp.data.models.WeatherEntry
 import com.example.weatherapp.models.City
 import com.example.weatherapp.viewModels.WeatherViewModel
@@ -29,7 +30,8 @@ import java.util.Locale
 @Composable
 fun WeatherScreen(
     viewModel: WeatherViewModel,
-    onAddCityClick: () -> Unit
+    onAddCityClick: () -> Unit,
+    onDeleteCityClick: (City) -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
@@ -92,7 +94,8 @@ fun WeatherScreen(
 
                 uiState.cities.forEach { city ->
                     CityManagementItem(
-                        city = city
+                        city = city,
+                        onDelete = { onDeleteCityClick(city) }
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                 }
@@ -250,7 +253,8 @@ private fun CityDropdown(
 
 @Composable
 private fun CityManagementItem(
-    city: City
+    city: City,
+    onDelete: () -> Unit
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -276,6 +280,13 @@ private fun CityManagementItem(
                     text = "${city.latitude}, ${city.longitude}",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            IconButton(onClick = onDelete) {
+                Icon(
+                    imageVector = Icons.Default.Delete,
+                    contentDescription = "Stadt löschen",
+                    tint = MaterialTheme.colorScheme.error
                 )
             }
         }

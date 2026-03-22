@@ -37,6 +37,14 @@ object RetrofitClient {
             .build()
             .create(CitySelectApiService::class.java)
     }
+    val cityDeleteApiService: CityDeleteApiService by lazy {
+        Retrofit.Builder()
+            .baseUrl(BASE_URL)
+            .client(httpClient)
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
+            .create(CityDeleteApiService::class.java)
+    }
     val weatherEntryGetCurrentApiService: WeatherEntryGetCurrentApiService by lazy {
         Retrofit.Builder()
             .baseUrl(BASE_URL)

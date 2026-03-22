@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.weatherapp.models.City
 import com.example.weatherapp.data.CityCreateRepository
+import com.example.weatherapp.data.CityDeleteRepository
 import com.example.weatherapp.data.CityGetAllRepository
 import com.example.weatherapp.data.CitySelectRepository
 import com.example.weatherapp.data.WeatherEntryGetCurrentRepository
@@ -24,7 +25,8 @@ data class WeatherUiState(
 class WeatherViewModel(private val cityCreateRepository: CityCreateRepository,
                        private val cityGetAllRepository: CityGetAllRepository,
                        private val citySelectRepository: CitySelectRepository,
-                       private val weatherEntryGetCurrentRepository: WeatherEntryGetCurrentRepository
+                       private val weatherEntryGetCurrentRepository: WeatherEntryGetCurrentRepository,
+                       private val cityDeleteRepository: CityDeleteRepository
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(WeatherUiState())
     val uiState: StateFlow<WeatherUiState> = _uiState
@@ -114,6 +116,35 @@ class WeatherViewModel(private val cityCreateRepository: CityCreateRepository,
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
                     error = "Fehler beim Laden des aktuellen Wetters. Fehler: ${exception.message}"
+                )
+            }
+        }
+    }
+
+    fun deleteCity(cityId: String) {
+        viewModelScope.launch {
+            _uiState.value = _uiState.value.copy(isLoading = true, error = null)
+            val result = cityDeleteRepository.deleteCity(cityId)
+            result.onSuccess {
+                val cities = _uiState.value.cities.filter { it.id != cityId }
+                var selectedCity = _uiState.value.selectedCity
+                var currentWeather = _uiState.value.currentWeather
+
+                if (selectedCity?.id == cityId) {
+                    currentWeather = null
+                    selectedCity = null
+                }
+                _uiState.value = _uiState.value.copy(
+                    isLoading = false,
+                    currentWeather = currentWeather,
+                    cities = cities,
+                    selectedCity = selectedCity
+                )
+            }
+            result.onFailure { exception ->
+                _uiState.value = _uiState.value.copy(
+                    isLoading = false,
+                    error = "Fehler beim Löschen der Stadt: ${exception.message}"
                 )
             }
         }
