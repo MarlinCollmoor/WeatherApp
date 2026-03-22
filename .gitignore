@@ -4,3 +4,5 @@
 /backend/WeatherAppBackend/obj/
 /backend/WeatherAppBackend/bin/
 /backend/WeatherAppBackend/WeatherAppBackend.csproj.user
+/backend/WeatherAppBackend.Test/obj/
+/backend/WeatherAppBackend.Test/bin/

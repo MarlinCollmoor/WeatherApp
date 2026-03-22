@@ -26,7 +26,7 @@ public class WeatherEntryGetFromSelectedCityService(
         var selectedCity = successCity.Data;
 
         var weatherEntryResult = await weatherEntryGetFromApiByCityCoordinatesService
-            .GetFromApiByCityCoordinates(selectedCity.Latitude, selectedCity.Longitude);
+            .GetFromApiByCityCoordinates(selectedCity!.Latitude, selectedCity.Longitude);
 
         if (weatherEntryResult is not Success<WeatherEntry> successWeatherEntry)
         {
@@ -38,7 +38,7 @@ public class WeatherEntryGetFromSelectedCityService(
         }
 
         var weatherEntry = successWeatherEntry.Data;
-        weatherEntry.CityId = selectedCity.Id;
+        weatherEntry!.CityId = selectedCity.Id;
 
         var createResult = await weatherEntryCreateRepository.Create(weatherEntry);
         return createResult switch

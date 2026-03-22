@@ -2,6 +2,8 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WeatherAppBackend", "WeatherAppBackend\WeatherAppBackend.csproj", "{D237A55A-B71C-4BF9-BBDA-9EAFFE8495B4}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WeatherAppBackend.Test", "WeatherAppBackend.Test\WeatherAppBackend.Test.csproj", "{F8B924C5-A46D-4185-97BE-6D1283311901}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -12,5 +14,9 @@ Global
 		{D237A55A-B71C-4BF9-BBDA-9EAFFE8495B4}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D237A55A-B71C-4BF9-BBDA-9EAFFE8495B4}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D237A55A-B71C-4BF9-BBDA-9EAFFE8495B4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F8B924C5-A46D-4185-97BE-6D1283311901}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F8B924C5-A46D-4185-97BE-6D1283311901}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F8B924C5-A46D-4185-97BE-6D1283311901}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F8B924C5-A46D-4185-97BE-6D1283311901}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
