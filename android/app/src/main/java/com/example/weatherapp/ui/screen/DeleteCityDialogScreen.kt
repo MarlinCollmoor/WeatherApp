@@ -18,10 +18,10 @@ fun DeleteCityDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         title = {
-            Text(text = "Stadt löschen")
+            Text(text = "Delete city")
         },
         text = {
-            Text(text = "Möchten Sie die Stadt \"$cityName\" wirklich löschen?")
+            Text(text = "Do you really want to delete the city \"$cityName\"?")
         },
         confirmButton = {
             Button(
@@ -39,7 +39,7 @@ fun DeleteCityDialog(
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                 }
-                Text("Löschen")
+                Text("Delete")
             }
         },
         dismissButton = {
@@ -47,7 +47,7 @@ fun DeleteCityDialog(
                 onClick = onDismiss,
                 enabled = !isLoading
             ) {
-                Text("Abbrechen")
+                Text("Cancel")
             }
         }
     )

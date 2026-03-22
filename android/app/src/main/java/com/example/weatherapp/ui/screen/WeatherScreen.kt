@@ -35,12 +35,12 @@ fun WeatherScreen(
     Scaffold (
         topBar = {
             TopAppBar(
-                title = { Text("Wetter-App") },
+                title = { Text("Weather App") },
                 actions = {
                     IconButton(onClick = { viewModel.getCurrentWeather() }) {
                         Icon(
                             imageVector = Icons.Default.Refresh,
-                            contentDescription = "Aktualisieren"
+                            contentDescription = "Refresh"
                         )
                     }
                 }
@@ -83,7 +83,7 @@ fun WeatherScreen(
 
             if (uiState.cities.isNotEmpty()) {
                 Text(
-                    text = "Meine Städte",
+                    text = "My cities",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )
@@ -109,11 +109,11 @@ fun WeatherScreen(
             ) {
                 Icon(
                     imageVector = Icons.Default.Add,
-                    contentDescription = "Stadt hinzufügen",
+                    contentDescription = "Add city",
                     modifier = Modifier.size(20.dp)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Stadt hinzufügen")
+                Text("Add city")
             }
         }
     }
@@ -144,7 +144,7 @@ fun WeatherScreen(
 
 @Composable
 private fun WeatherCard(weatherEntry: WeatherEntry, selectedCity: City) {
-    val locale = Locale.GERMANY
+    val locale = Locale.getDefault()
     val formatter = DateTimeFormatter.ofLocalizedTime(java.time.format.FormatStyle.MEDIUM).withLocale(locale)
     val retrievedTime = try {
         val instant = java.time.Instant.parse(weatherEntry.retrievedAtUtc)
@@ -154,7 +154,7 @@ private fun WeatherCard(weatherEntry: WeatherEntry, selectedCity: City) {
         )
         localDateTime.format(formatter)
     } catch (e: Exception) {
-        "Unbekannt"
+        "Unknown"
     }
 
     Card(
@@ -177,25 +177,25 @@ private fun WeatherCard(weatherEntry: WeatherEntry, selectedCity: City) {
             Spacer(modifier = Modifier.height(12.dp))
 
             WeatherRow(
-                label = "Temperatur",
+                label = "Temperature",
                 value = String.format(locale, "%.1f °C", weatherEntry.temperatureInCelsius)
             )
             WeatherRow(
-                label = "Luftfeuchtigkeit",
+                label = "Humidity",
                 value = String.format(locale, "%.1f %%", weatherEntry.humidityInPercent)
             )
             WeatherRow(
-                label = "Regenwahrscheinlichkeit",
+                label = "Precipitation probability",
                 value = String.format(locale, "%.1f %%", weatherEntry.precipitationProbabilityInPercent)
             )
             WeatherRow(
-                label = "Windgeschwindigkeit",
+                label = "Windspeed",
                 value = String.format(locale, "%.1f km/h", weatherEntry.windSpeedInKilometersPerHour)
             )
 
             Spacer(modifier = Modifier.height(12.dp))
             Text(
-                text = "Daten von: $retrievedTime",
+                text = "Retrieved at: $retrievedTime",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f)
             )
@@ -241,7 +241,7 @@ private fun CityDropdown(
             shape = MaterialTheme.shapes.medium
         ) {
             Text(
-                text = selectedCity?.name ?: "Stadt auswählen",
+                text = selectedCity?.name ?: "Select city",
                 modifier = Modifier.weight(1f),
                 textAlign = androidx.compose.ui.text.style.TextAlign.Start
             )
@@ -305,7 +305,7 @@ private fun CityManagementItem(
             IconButton(onClick = onDelete) {
                 Icon(
                     imageVector = Icons.Default.Delete,
-                    contentDescription = "Stadt löschen",
+                    contentDescription = "Delete city",
                     tint = MaterialTheme.colorScheme.error
                 )
             }

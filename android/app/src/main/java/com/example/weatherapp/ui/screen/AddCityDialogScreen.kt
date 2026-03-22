@@ -52,7 +52,7 @@ fun AddCityDialog(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Stadt hinzufügen",
+                        text = "Add city",
                         style = MaterialTheme.typography.headlineSmall,
                         fontWeight = FontWeight.Bold
                     )
@@ -63,7 +63,7 @@ fun AddCityDialog(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Close,
-                            contentDescription = "Schließen"
+                            contentDescription = "Close"
                         )
                     }
                 }
@@ -90,7 +90,7 @@ fun AddCityDialog(
                 OutlinedTextField(
                     value = cityName,
                     onValueChange = { cityName = it },
-                    label = { Text("Stadtname") },
+                    label = { Text("City name") },
                     modifier = Modifier.fillMaxWidth(),
                     enabled = !isLoading,
                     singleLine = true,
@@ -108,7 +108,7 @@ fun AddCityDialog(
                         onClick = onDismiss,
                         enabled = !isLoading
                     ) {
-                        Text("Abbrechen")
+                        Text("Cancel")
                     }
 
                     Spacer(modifier = Modifier.width(8.dp))
@@ -116,7 +116,7 @@ fun AddCityDialog(
                     Button(
                         onClick = {
                             errorMessage = when {
-                                cityName.isBlank() -> "Bitte Stadtname eingeben"
+                                cityName.isBlank() -> "Please enter city name"
                                 else -> null
                             }
 
@@ -136,7 +136,7 @@ fun AddCityDialog(
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                         }
-                        Text("Hinzufügen")
+                        Text("Add")
                     }
                 }
             }

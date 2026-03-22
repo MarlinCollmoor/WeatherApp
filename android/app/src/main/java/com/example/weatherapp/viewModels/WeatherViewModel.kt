@@ -54,7 +54,7 @@ class WeatherViewModel(private val cityCreateRepository: CityCreateRepository,
             result.onFailure { exception ->
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
-                    error = "Fehler beim Hinzufügen der Stadt: ${exception.message}"
+                    error = "Error for creation of city: ${exception.message}"
                 )
             }
         }
@@ -76,7 +76,7 @@ class WeatherViewModel(private val cityCreateRepository: CityCreateRepository,
             result.onFailure { exception ->
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
-                    error = "Fehler beim Laden der Städte. Fehler: ${exception.message}"
+                    error = "Error for loading of cities. Error: ${exception.message}"
                 )
             }
         }
@@ -97,7 +97,7 @@ class WeatherViewModel(private val cityCreateRepository: CityCreateRepository,
             result.onFailure { exception ->
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
-                    error = "Fehler beim Auswählen der Stadt: ${exception.message}"
+                    error = "Error for selection of city: ${exception.message}"
                 )
             }
         }
@@ -117,7 +117,7 @@ class WeatherViewModel(private val cityCreateRepository: CityCreateRepository,
             result.onFailure { exception ->
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
-                    error = "Fehler beim Laden des aktuellen Wetters. Fehler: ${exception.message}"
+                    error = "Error for loading of current weather. Error: ${exception.message}"
                 )
             }
         }
@@ -146,7 +146,7 @@ class WeatherViewModel(private val cityCreateRepository: CityCreateRepository,
             result.onFailure { exception ->
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
-                    error = "Fehler beim Löschen der Stadt: ${exception.message}"
+                    error = "Error for deletion of city: ${exception.message}"
                 )
             }
         }
