@@ -19,7 +19,9 @@ data class WeatherUiState(
     val currentWeather: WeatherEntry? = null,
     val selectedCity: City? = null,
     val isLoading: Boolean = false,
-    val error: String? = null
+    val error: String? = null,
+    val showAddCityDialog: Boolean = false,
+    val cityToDelete: City? = null
 )
 
 class WeatherViewModel(private val cityCreateRepository: CityCreateRepository,
@@ -148,6 +150,30 @@ class WeatherViewModel(private val cityCreateRepository: CityCreateRepository,
                 )
             }
         }
+    }
+
+    fun openAddCityDialog() {
+        _uiState.value = _uiState.value.copy(
+            showAddCityDialog = true
+        )
+    }
+
+    fun closeAddCityDialog() {
+        _uiState.value = _uiState.value.copy(
+            showAddCityDialog = false
+        )
+    }
+
+    fun selectCityToDelete(city: City) {
+        _uiState.value = _uiState.value.copy(
+            cityToDelete = city
+        )
+    }
+
+    fun deselectCityToDelete() {
+        _uiState.value = _uiState.value.copy(
+            cityToDelete = null
+        )
     }
 
     fun clearError() {

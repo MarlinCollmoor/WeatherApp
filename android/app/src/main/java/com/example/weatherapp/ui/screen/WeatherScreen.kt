@@ -19,7 +19,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.room.Delete
 import com.example.weatherapp.data.models.WeatherEntry
 import com.example.weatherapp.models.City
 import com.example.weatherapp.viewModels.WeatherViewModel
@@ -29,9 +28,7 @@ import java.util.Locale
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun WeatherScreen(
-    viewModel: WeatherViewModel,
-    onAddCityClick: () -> Unit,
-    onDeleteCityClick: (City) -> Unit
+    viewModel: WeatherViewModel
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
@@ -95,7 +92,7 @@ fun WeatherScreen(
                 uiState.cities.forEach { city ->
                     CityManagementItem(
                         city = city,
-                        onDelete = { onDeleteCityClick(city) }
+                        onDelete = { viewModel.selectCityToDelete(city) }
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                 }
@@ -104,7 +101,7 @@ fun WeatherScreen(
             Spacer(modifier = Modifier.height(16.dp))
 
             Button(
-                onClick = onAddCityClick,
+                onClick = { viewModel.openAddCityDialog() },
                 modifier = Modifier.fillMaxWidth(),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.primary
@@ -119,6 +116,29 @@ fun WeatherScreen(
                 Text("Stadt hinzufügen")
             }
         }
+    }
+
+    if (uiState.showAddCityDialog) {
+        AddCityDialog(
+            onDismiss = { viewModel.closeAddCityDialog() },
+            onAddCity = { name ->
+                viewModel.addCity(name)
+                viewModel.closeAddCityDialog()
+            },
+            isLoading = false
+        )
+    }
+
+    if (uiState.cityToDelete != null) {
+        DeleteCityDialog(
+            cityName = uiState.cityToDelete!!.name,
+            onDismiss = { viewModel.deselectCityToDelete() },
+            onConfirm = {
+                viewModel.deleteCity(uiState.cityToDelete!!.id)
+                viewModel.deselectCityToDelete()
+            },
+            isLoading = false
+        )
     }
 }
 
