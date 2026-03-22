@@ -2,11 +2,11 @@ using Microsoft.AspNetCore.Mvc;
 using WeatherAppBackend.Controllers.Extensions;
 using WeatherAppBackend.Services.Cities.GetAll;
 
-namespace WeatherAppBackend.Controllers.Cities;
+namespace WeatherAppBackend.Controllers.Cities.GetAll;
 
 [ApiController]
 [Route("api/cities")]
-public class CitiesGetAllController(ICityGetAllService cityGetAllService) : ControllerBase
+public class CityGetAllController(ICityGetAllService cityGetAllService) : ControllerBase
 {
     [HttpGet]
     [ProducesResponseType(StatusCodes.Status200OK)]

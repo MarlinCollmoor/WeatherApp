@@ -1,13 +1,12 @@
 using Microsoft.AspNetCore.Mvc;
-using WeatherAppBackend.Controllers.Extensions;
 using WeatherAppBackend.Services.Cities.Select;
 using WeatherAppBackend.Shared;
 
 namespace WeatherAppBackend.Controllers.Cities.Select;
 
 [ApiController]
-[Route("api/cities")]
-public class CitiesSelectController(ICitySelectService citySelectService) : ControllerBase
+[Route("api/city")]
+public class CitySelectController(ICitySelectService citySelectService) : ControllerBase
 {
     [HttpPut("{id:guid}/select")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]

@@ -5,6 +5,6 @@ import retrofit2.Response
 import retrofit2.http.*
 
 interface WeatherEntryGetCurrentApiService {
-    @GET("api/weatherEntries")
+    @GET("api/weatherEntry")
     suspend fun getCurrent(): Response<WeatherEntry>
 }

@@ -5,6 +5,6 @@ import retrofit2.Response
 import retrofit2.http.*
 
 interface CityCreateApiService {
-    @POST("api/cities")
+    @POST("api/city")
     suspend fun createCity(@Body city: City): Response<City>
 }

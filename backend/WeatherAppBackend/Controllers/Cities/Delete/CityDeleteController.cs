@@ -1,13 +1,12 @@
 using Microsoft.AspNetCore.Mvc;
-using WeatherAppBackend.Controllers.Extensions;
 using WeatherAppBackend.Services.Cities.Delete;
 using WeatherAppBackend.Shared;
 
 namespace WeatherAppBackend.Controllers.Cities.Delete;
 
 [ApiController]
-[Route("api/cities")]
-public class CitiesDeleteController(ICityDeleteService cityDeleteService) : ControllerBase
+[Route("api/city")]
+public class CityDeleteController(ICityDeleteService cityDeleteService) : ControllerBase
 {
     [HttpDelete("{id:guid}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]

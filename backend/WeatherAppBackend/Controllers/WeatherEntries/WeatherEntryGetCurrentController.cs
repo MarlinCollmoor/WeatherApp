@@ -5,8 +5,8 @@ using WeatherAppBackend.Services.WeatherEntries.GetFromSelectedCity;
 namespace WeatherAppBackend.Controllers.WeatherEntries;
 
 [ApiController]
-[Route("api/[controller]")]
-public class WeatherEntriesController(IWeatherEntryGetFromSelectedCityService weatherEntryGetFromSelectedCityService) : ControllerBase
+[Route("api/weatherEntry")]
+public class WeatherEntryGetCurrentController(IWeatherEntryGetFromSelectedCityService weatherEntryGetFromSelectedCityService) : ControllerBase
 {
     [HttpGet]
     [ProducesResponseType(StatusCodes.Status200OK)]

@@ -2,13 +2,12 @@ using Microsoft.AspNetCore.Mvc;
 using WeatherAppBackend.Controllers.Extensions;
 using WeatherAppBackend.Models;
 using WeatherAppBackend.Services.Cities.Create;
-using WeatherAppBackend.Shared;
 
 namespace WeatherAppBackend.Controllers.Cities.Create;
 
 [ApiController]
-[Route("api/cities")]
-public class CitiesCreateController(ICityCreateService cityCreateService) : ControllerBase
+[Route("api/city")]
+public class CityCreateController(ICityCreateService cityCreateService) : ControllerBase
 {
     [HttpPost]
     [ProducesResponseType(StatusCodes.Status200OK)]
